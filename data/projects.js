@@ -1,55 +1,58 @@
-// Tes projets. Pour en ajouter un, copie un bloc et adapte-le :
-//   repo      nom du dépôt sur github.com/OkilSaber
-//   name      nom affiché
-//   featured  true = grande carte dans « Projets phares »
-//   category  "desktop" | "mobile" | "tools"
-//   accent    couleur du halo et des détails
-//   icon      chemin de l'icône (assets/projects/<repo>/icon.png)
-//   media     facultatif : { type: "video" | "image", src, poster }
-//   download  facultatif : lien de la release à télécharger
-//   stack     technologies affichées en pastilles
-//   tagline / description / highlights : textes { fr, en }
+// Tes projets. Pour en ajouter un, copie un bloc et adapte-le.
+// Un texte s'écrit soit en chaîne (identique dans les deux langues), soit en { fr, en }.
+//
+//   repo       nom du dépôt sur github.com/OkilSaber (sert aussi aux données GitHub en direct)
+//   name       nom affiché
+//   featured   true = grande tuile dans « Projets phares » (l'ordre du fichier est l'ordre affiché)
+//   category   "desktop" | "mobile" | "tools" | "mods"
+//   accent     couleur de la bordure au survol, du halo et du badge « new »
+//   icon       chemin de l'icône (assets/projects/<repo>/icon.png ou .svg)
+//   isNew      facultatif : badge « new »
+//   version    facultatif : affiché en badge
+//   download   facultatif : lien de la release à télécharger
+//   links      facultatif : remplace les liens Code / Télécharger, [{ label, href }]
+//   stack      technologies affichées en badges
+//   tagline    une ligne
+// Projets phares uniquement :
+//   platform, description, media ({ type: "image", src }), metrics [[valeur, libellé]]
+// La première tuile phare est la plus grande : c'est la seule qui affiche metrics.
+const gh = (repo) => `https://github.com/OkilSaber/${repo}`;
+const latest = (repo) => `${gh(repo)}/releases/latest`;
+
 export const projects = [
+  // ─── Projets phares ──────────────────────────────────────────────────────
   {
-    repo: "magisterium",
-    name: "Magisterium",
+    repo: "litefin",
+    name: "LiteFin",
     featured: true,
-    category: "desktop",
-    accent: "#a48bff",
-    icon: "assets/projects/magisterium/icon.png",
-    media: {
-      type: "video",
-      src: "assets/projects/magisterium/promo.mp4",
-      poster: "assets/projects/magisterium/poster.jpg",
-    },
-    download: "https://github.com/OkilSaber/magisterium/releases/latest",
-    stack: ["Rust", "Tauri 2", "React", "TypeScript"],
+    category: "mobile",
+    platform: "Android TV",
+    version: "v1.2.0",
+    accent: "#00a4dc",
+    icon: "assets/projects/litefin/icon.png",
+    media: { type: "image", src: "assets/projects/litefin/shot.jpg" },
+    download: latest("litefin"),
+    stack: ["Kotlin", "Android TV", "Media3", "OkHttp"],
     tagline: {
-      fr: "Un conseil d'IA qui débattent et rendent un verdict",
-      en: "A council of AIs that debate and hand you one verdict",
+      fr: "Un client Jellyfin léger pour Android TV",
+      en: "A lightweight Jellyfin client for Android TV",
     },
     description: {
-      fr: "Pose une question : Claude, Gemini, tes modèles locaux et n'importe quelle API répondent en parallèle, se relisent entre eux sur plusieurs tours, puis l'un d'eux rédige la synthèse.",
-      en: "Ask one question: Claude, Gemini, your local models and any API answer in parallel, review each other over several rounds, then one of them writes the synthesis.",
+      fr: "Pensé pour les petites box qui rament : vues Android natives, environ 40 Mo de RAM sur l'accueil, et l'option qui manquait au client officiel : toujours graver les sous-titres.",
+      en: "Built for low-end TV boxes: native Android views, about 40 MB of RAM on the home screen, and the option the official client lacks: always burn in subtitles.",
     },
-    highlights: {
-      fr: [
-        "Claude Code et Antigravity en CLI, LM Studio, Ollama et 10 fournisseurs cloud",
-        "Recherche web pour tous les modèles, avec SearXNG intégré",
-        "Limites d'usage en direct, interface en 4 langues",
-      ],
-      en: [
-        "Claude Code and Antigravity CLIs, LM Studio, Ollama and 10 cloud providers",
-        "Web search for every model, with a built-in SearXNG",
-        "Live usage limits, UI in 4 languages",
-      ],
-    },
+    metrics: [
+      [{ fr: "1,5 Mo", en: "1.5 MB" }, "APK"],
+      [{ fr: "~40 Mo", en: "~40 MB" }, { fr: "RAM à l'accueil", en: "RAM on the home screen" }],
+      [{ fr: "D-pad de bout en bout", en: "D-pad end to end" }, "navigation"],
+    ],
   },
   {
     repo: "glass-stats",
     name: "Glass Stats",
     featured: true,
     category: "desktop",
+    platform: "macOS",
     accent: "#7a93f5",
     icon: "assets/projects/glass-stats/icon.png",
     stack: ["Rust", "Tauri 2", "macOS"],
@@ -61,48 +64,27 @@ export const projects = [
       fr: "CPU, GPU, mémoire, réseau et températures en temps réel, dans une interface translucide posée sur le matériau natif de macOS, sans Node.js.",
       en: "Real-time CPU, GPU, memory, network and temperatures in a translucent UI over macOS's native vibrancy, with zero Node.js.",
     },
-    highlights: {
-      fr: [
-        "Températures CPU et GPU lues via les capteurs HID et AppleSMC (M3/M4)",
-        "Gestionnaire de processus avec débit réseau par application",
-        "Courbes néon, reflets spéculaires et halos par métrique",
-      ],
-      en: [
-        "CPU and GPU temperatures read from HID sensors and AppleSMC (M3/M4)",
-        "Process manager with per-app network throughput",
-        "Neon sparklines, specular reflections and per-metric glows",
-      ],
-    },
   },
   {
-    repo: "litefin",
-    name: "LiteFin",
+    repo: "tiroir",
+    name: "Tiroir",
     featured: true,
+    isNew: true,
     category: "mobile",
-    accent: "#00a4dc",
-    icon: "assets/projects/litefin/icon.png",
-    media: { type: "image", src: "assets/projects/litefin/shot.jpg" },
-    download: "https://github.com/OkilSaber/litefin/releases/latest",
-    stack: ["Kotlin", "Android TV", "Media3", "OkHttp"],
+    platform: "Android",
+    version: "v0.2.0",
+    accent: "#ff1e2d",
+    icon: "assets/projects/tiroir/icon.svg",
+    media: { type: "image", src: "assets/projects/tiroir/banner.svg" },
+    download: latest("tiroir"),
+    stack: ["Kotlin", "Jetpack Compose", "Media3"],
     tagline: {
-      fr: "Un client Jellyfin léger pour Android TV",
-      en: "A lightweight Jellyfin client for Android TV",
+      fr: "Partage un post X ou Instagram, ses médias atterrissent dans l'app",
+      en: "Share an X or Instagram post, its media lands in the app",
     },
     description: {
-      fr: "Pensé pour les petites box qui rament : vues Android natives, APK d'environ 1,5 Mo, environ 40 Mo de RAM sur l'accueil, et l'option qui manquait au client officiel : toujours graver les sous-titres.",
-      en: "Built for low-end TV boxes: native Android views, a ~1.5 MB APK, about 40 MB of RAM on the home screen, and the option the official client lacks: always burn in subtitles.",
-    },
-    highlights: {
-      fr: [
-        "Sous-titres gravés par le serveur, Intro Skipper, chapitres et aperçus trickplay",
-        "Profils multiples, Connexion rapide, tri et filtres des bibliothèques",
-        "Navigation au D-pad pensée de bout en bout, sans animation superflue",
-      ],
-      en: [
-        "Server-side burned-in subtitles, Intro Skipper, chapters and trickplay previews",
-        "Multiple profiles, Quick Connect, library sorting and filters",
-        "D-pad navigation designed end to end, with no needless animation",
-      ],
+      fr: "« Partager → Tiroir » et tu restes dans l'app : vidéos, photos, GIF, reels, carrousels, Spaces et lives se téléchargent en arrière-plan, avec reprise à l'octet près.",
+      en: "“Share → Tiroir” and you stay in the app: videos, photos, GIFs, reels, carousels, Spaces and live replays download in the background, resuming to the exact byte.",
     },
   },
   {
@@ -110,101 +92,78 @@ export const projects = [
     name: "GT7 Companion",
     featured: true,
     category: "mobile",
+    platform: { fr: "Android · iOS · desktop", en: "Android · iOS · desktop" },
+    version: "v1.0.0",
     accent: "#e5383b",
     icon: "assets/projects/gt7-companion/icon.png",
-    download: "https://github.com/OkilSaber/gt7-companion/releases/latest",
+    download: latest("gt7-companion"),
     stack: ["Flutter", "Dart"],
     tagline: {
       fr: "L'appli compagnon de Gran Turismo 7",
       en: "The companion app for Gran Turismo 7",
     },
-    description: {
-      fr: "Suis ta collection de voitures, les courses du jour et les arrivages chez les concessionnaires d'occasion et de légende, sur mobile comme sur desktop.",
-      en: "Track your car collection, the daily races and what's in stock at the used and legend car dealerships, on mobile and desktop.",
-    },
-    highlights: {
-      fr: [
-        "Collection, courses du jour, voitures d'occasion et de légende",
-        "Données à jour via API, stockage local de ta progression",
-        "Une seule base Flutter : Android, iOS, web et desktop",
-      ],
-      en: [
-        "Collection, daily races, used and legend cars",
-        "Fresh data from an API, your progress stored locally",
-        "One Flutter codebase: Android, iOS, web and desktop",
-      ],
-    },
   },
   {
     repo: "dark-souls-wiki",
-    name: "Dark Souls Wiki",
+    name: "Souls Wikis",
     featured: true,
     category: "mobile",
+    platform: "Android",
+    version: "v1.1.0",
     accent: "#f0a437",
     icon: "assets/projects/dark-souls-wiki/icon.png",
-    download: "https://github.com/OkilSaber/dark-souls-wiki/releases/latest",
+    links: [
+      { label: "Dark Souls", href: gh("dark-souls-wiki") },
+      { label: "Dark Souls III", href: gh("dark-souls-3-wiki") },
+    ],
     stack: ["Flutter", "Dart", "Python"],
     tagline: {
-      fr: "Tout le wiki de Dark Souls, hors ligne",
-      en: "The whole Dark Souls wiki, offline",
-    },
-    description: {
-      fr: "Une copie complète du wiki Fextralife dans l'APK : 1 696 pages et 1 887 images, rendues nativement, sans aucune connexion. Parfait pour jouer sans pub ni réseau.",
-      en: "A complete copy of the Fextralife wiki inside the APK: 1,696 pages and 1,887 images rendered natively, with no network at all. No ads, no signal needed.",
-    },
-    highlights: {
-      fr: [
-        "Pipeline de scraping Python en 7 étapes, chacune mise en cache",
-        "Recherche instantanée et classée sur toutes les pages",
-        "Infobox, tableaux de stats et visionneuse d'images fidèles",
-      ],
-      en: [
-        "7-stage Python scraping pipeline, each stage cached",
-        "Instant ranked search across every page",
-        "Faithful infoboxes, stat tables and image viewer",
-      ],
+      fr: "Les wikis Dark Souls et Dark Souls III, hors ligne",
+      en: "The Dark Souls and Dark Souls III wikis, offline",
     },
   },
   {
-    repo: "dark-souls-3-wiki",
-    name: "Dark Souls III Wiki",
+    repo: "vivid",
+    name: "Vivid",
     featured: true,
-    category: "mobile",
-    accent: "#e2703a",
-    icon: "assets/projects/dark-souls-3-wiki/icon.png",
-    download: "https://github.com/OkilSaber/dark-souls-3-wiki/releases/latest",
-    stack: ["Flutter", "Dart", "Python"],
+    isNew: true,
+    category: "desktop",
+    platform: "macOS",
+    accent: "#ff8a5c",
+    icon: "assets/projects/vivid/icon.svg",
+    stack: ["Swift", "Core Animation", "SkyLight"],
     tagline: {
-      fr: "Le wiki de Dark Souls III, dans ta poche",
-      en: "The Dark Souls III wiki, in your pocket",
-    },
-    description: {
-      fr: "Le grand frère du précédent : 2 133 pages et 3 329 images hors ligne, extraites via l'API MediaWiki et organisées selon les vraies catégories du wiki.",
-      en: "The big sibling: 2,133 pages and 3,329 images offline, pulled from the MediaWiki API and organised by the wiki's real categories.",
-    },
-    highlights: {
-      fr: [
-        "Les 2 526 chemins d'infusion d'armes résolus et intégrés",
-        "10 sections et ~70 catégories tirées du wiki lui-même",
-        "Même design system que Dark Souls Wiki",
-      ],
-      en: [
-        "All 2,526 weapon infusion paths resolved and inlined",
-        "10 sections and ~70 categories read from the wiki itself",
-        "Same design system as Dark Souls Wiki",
-      ],
+      fr: "Des couleurs d'écran plus vives, depuis la barre des menus",
+      en: "More vivid screen colours, from the menu bar",
     },
   },
+
+  // ─── Autres projets ──────────────────────────────────────────────────────
   {
-    repo: "maztree",
-    name: "MazTree",
+    repo: "magisterium",
+    name: "Magisterium",
     category: "desktop",
-    accent: "#c779f0",
-    icon: "assets/projects/maztree/icon.png",
+    accent: "#a48bff",
+    icon: "assets/projects/magisterium/icon.png",
+    download: latest("magisterium"),
     stack: ["Rust", "Tauri 2", "React"],
     tagline: {
-      fr: "Analyse de disque en treemap, façon WizTree",
-      en: "Disk usage as a treemap, WizTree-style",
+      fr: "Un conseil d'IA qui débattent et rendent un verdict",
+      en: "A council of AIs that debate and hand you one verdict",
+    },
+  },
+  {
+    repo: "pool_manager_client",
+    name: "Pool Manager",
+    isNew: true,
+    category: "desktop",
+    accent: "#4f8cff",
+    icon: "assets/projects/pool_manager_client/icon.png",
+    download: latest("pool_manager_client"),
+    stack: ["Tauri 2", "SvelteKit", "Rust"],
+    tagline: {
+      fr: "Kanban et chronologie pour planifier le travail d'une petite équipe",
+      en: "Kanban and timeline to plan a small team's work",
     },
   },
   {
@@ -220,16 +179,43 @@ export const projects = [
     },
   },
   {
+    repo: "patreonDL",
+    name: "PatreonDL",
+    isNew: true,
+    category: "mobile",
+    accent: "#ff424d",
+    icon: "assets/projects/patreonDL/icon.svg",
+    download: latest("patreonDL"),
+    stack: ["Kotlin", "Android"],
+    tagline: {
+      fr: "Archive le contenu Patreon auquel ton compte a accès",
+      en: "Archives the Patreon content your account can access",
+    },
+  },
+  {
+    repo: "pokedex",
+    name: "Pokédex",
+    category: "mobile",
+    accent: "#ef5350",
+    icon: "assets/projects/pokedex/icon.png",
+    download: latest("pokedex"),
+    stack: ["Flutter", "PokeAPI"],
+    tagline: {
+      fr: "Pokédex complet en 5 langues, avec ItemDex et MachineDex",
+      en: "A full Pokédex in 5 languages, with ItemDex and MachineDex",
+    },
+  },
+  {
     repo: "task_reporter",
     name: "Task Reporter",
     category: "tools",
     accent: "#8b6cf5",
     icon: "assets/projects/task_reporter/icon.png",
-    download: "https://github.com/OkilSaber/task_reporter/releases/latest",
+    download: latest("task_reporter"),
     stack: ["Flutter", "Dart"],
     tagline: {
-      fr: "Saisie des feuilles de temps Napta, en quelques curseurs",
-      en: "Napta timesheets filled in with a few sliders",
+      fr: "Feuilles de temps Napta en quelques curseurs, avec export CSV",
+      en: "Napta timesheets filled in with a few sliders, with CSV export",
     },
   },
   {
@@ -238,7 +224,7 @@ export const projects = [
     category: "tools",
     accent: "#ff7a1a",
     icon: "assets/projects/xiaomi-router-network-usage/icon.png",
-    download: "https://github.com/OkilSaber/xiaomi-router-network-usage/releases/latest",
+    download: latest("xiaomi-router-network-usage"),
     stack: ["Python", "Chart.js"],
     tagline: {
       fr: "Débit en direct et appareils connectés à ton routeur Xiaomi",
@@ -246,16 +232,51 @@ export const projects = [
     },
   },
   {
-    repo: "ftp_manager",
-    name: "FTP Manager",
-    category: "mobile",
-    accent: "#f5c451",
-    icon: "assets/projects/ftp_manager/icon.png",
-    download: "https://github.com/OkilSaber/ftp_manager/releases/latest",
-    stack: ["Flutter", "Dart"],
+    repo: "system24-spicetify",
+    name: "system24",
+    category: "mods",
+    accent: "#a48bff",
+    icon: "assets/projects/system24-spicetify/icon.svg",
+    links: [
+      { label: "Spicetify", href: gh("system24-spicetify") },
+      { label: "Antigravity", href: gh("system24-antigravity") },
+      { label: "Vencord", href: gh("system24-vencord") },
+    ],
+    stack: ["CSS", "Spicetify", "Open VSX", "Vencord"],
     tagline: {
-      fr: "Client FTP avec aperçu des images et vidéos intégré",
-      en: "An FTP client with built-in image and video preview",
+      fr: "Le thème TUI system24 porté sur Spotify, Antigravity IDE et Discord",
+      en: "The system24 TUI theme ported to Spotify, Antigravity IDE and Discord",
+    },
+  },
+  {
+    repo: "sao-lost-song-dualsense-support",
+    name: "SAO Lost Song · DualSense",
+    category: "mods",
+    accent: "#3b82f6",
+    icon: "assets/projects/sao-lost-song-dualsense-support/icon.svg",
+    download: latest("sao-lost-song-dualsense-support"),
+    stack: ["C", "DLL hook", "Proton"],
+    tagline: {
+      fr: "La manette PS5 et ses icônes dans la version Steam, sans toucher au jeu",
+      en: "The PS5 controller and its icons in the Steam version, without touching the game",
+    },
+  },
+  {
+    repo: "HudExpBars",
+    name: "HudExpBars",
+    category: "mods",
+    accent: "#e8b84a",
+    icon: "assets/projects/HudExpBars/icon.svg",
+    stack: ["Lua", "UE4SS"],
+    tagline: {
+      fr: "Jauges d'XP et de maîtrise d'arme dans le HUD d'Echoes of Aincrad",
+      en: "EXP and weapon mastery gauges on the Echoes of Aincrad HUD",
     },
   },
 ];
+
+// Repos publiés en plus de ceux ci-dessus (2e wiki, ports system24) : comptés dans les stats.
+export const extraRepos = ["dark-souls-3-wiki", "system24-antigravity", "system24-vencord"];
+
+// Ordre d'affichage de la stack, du plus au moins utilisé. Sans réseau, c'est elle qui s'affiche.
+export const stack = ["Kotlin", "Dart", "Rust", "Swift", "TypeScript", "Svelte", "Python", "C", "Lua", "CSS"];
