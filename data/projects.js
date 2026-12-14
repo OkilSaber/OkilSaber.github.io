@@ -140,6 +140,21 @@ export const projects = [
 
   // ─── Autres projets ──────────────────────────────────────────────────────
   {
+    repo: "qbremote",
+    name: "QB Remote",
+    isNew: true,
+    category: "mobile",
+    version: "v1.0.0",
+    accent: "#5dcaa5",
+    icon: "assets/projects/qbremote/icon.svg",
+    download: latest("qbremote"),
+    stack: ["Kotlin", "Jetpack Compose", "OkHttp"],
+    tagline: {
+      fr: "Pilote qBittorrent depuis ton téléphone, dans une interface de terminal",
+      en: "Control qBittorrent from your phone, in a terminal-style UI",
+    },
+  },
+  {
     repo: "magisterium",
     name: "Magisterium",
     category: "desktop",
