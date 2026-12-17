@@ -140,6 +140,19 @@ export const projects = [
 
   // ─── Autres projets ──────────────────────────────────────────────────────
   {
+    repo: "AudioEQ",
+    name: "AudioEQ",
+    isNew: true,
+    category: "desktop",
+    accent: "#ff6fb5",
+    icon: "assets/projects/AudioEQ/icon.svg",
+    stack: ["Swift", "SwiftUI", "Core Audio", "C"],
+    tagline: {
+      fr: "EQ système, profils par appareil et boost micro, depuis la barre des menus macOS",
+      en: "System-wide EQ, per-device profiles and mic boost, from the macOS menu bar",
+    },
+  },
+  {
     repo: "qbremote",
     name: "QB Remote",
     isNew: true,
